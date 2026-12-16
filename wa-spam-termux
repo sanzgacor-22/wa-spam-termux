@@ -1,0 +1,40 @@
+import pywhatkit
+import time
+import sys
+
+# --- KONFIGURASI TARGET ---
+TARGET_NUMBER = "6285257397092"
+MESSAGE = "Halo! Ini spam dari Termux Work 🚀🔥"
+# ---------------------------
+
+def main():
+    print("🟢 WA SPAM WORK - TERMUX READY")
+    print(f"🎯 Target: {TARGET_NUMBER}")
+    
+    try:
+        count = int(input("Berapa kali kirim? (Angka saja): "))
+    except ValueError:
+        count = 5
+        
+    print(f"\n⚡ Mulai mengirim {count} pesan...")
+    print("⏳ Tunggu browser terbuka...")
+    
+    try:
+        for i in range(count):
+            # Kirim pesan teks
+            pywhatkit.send_message(TARGET_NUMBER, MESSAGE)
+            
+            # Jeda biar gak kena ban instan (sesuaikan jika perlu)
+            time.sleep(2) 
+            print(f"[{i+1}/{count}] Terkirim ✅")
+            
+        print("\n✅ SELESAI! Pesan terkirim semua.")
+        
+    except KeyboardInterrupt:
+        print("\n⛔ Dihentikan manual.")
+    except Exception as e:
+        print(f"\n❌ Error Umum: {e}")
+        print("💡 Tips: Pastikan Chrome/Firefox sudah login WA Web sebelumnya.")
+
+if __name__ == "__main__":
+    main()
