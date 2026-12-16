@@ -1,0 +1,2 @@
+# wa-spam-termux
+termux 
